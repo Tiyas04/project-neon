@@ -147,6 +147,45 @@ html.portal-scroll body::-webkit-scrollbar-thumb:hover {
 	will-change: transform;
 }
 
+.swiper-marquee .swiper-wrapper {
+	transition-timing-function: linear !important;
+}
+
+@keyframes nes-marquee {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+.nes-marquee-track {
+	display: flex;
+	width: max-content;
+	animation: nes-marquee 24s linear infinite;
+	will-change: transform;
+}
+
+.nes-marquee-track-slow {
+	display: flex;
+	width: max-content;
+	animation: nes-marquee 28s linear infinite;
+	will-change: transform;
+}
+
+.nes-marquee-wrap:active .nes-marquee-track,
+.nes-marquee-wrap:active .nes-marquee-track-slow {
+	animation-play-state: paused;
+}
+
+@media (hover: hover) {
+	.nes-marquee-wrap:hover .nes-marquee-track,
+	.nes-marquee-wrap:hover .nes-marquee-track-slow {
+		animation-play-state: paused;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.nes-spin-6s,
 	.nes-spin-12s {

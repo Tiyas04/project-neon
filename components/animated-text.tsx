@@ -23,7 +23,7 @@ export default function AnimatedText({
 					}}
 					viewport={{ once: true }}
 					key={index}
-					className="inline-block whitespace-nowrap mr-4">
+					className="inline-block whitespace-nowrap mr-[0.22em]">
 					{word}
 				</motion.p>
 			))}

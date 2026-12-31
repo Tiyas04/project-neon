@@ -21,7 +21,7 @@ export default function FAQs() {
 			id="faqs"
 			ref={sectionRef}
 			style={{ scale, rotate }}
-			className="relative w-full overflow-hidden bg-[#071A17] px-6 py-28 text-[#F2EEE5] sm:px-10 lg:px-16 lg:py-36"
+			className="relative w-full overflow-hidden bg-[#071A17] px-[clamp(0.9rem,4.4vw,4rem)] py-[clamp(3rem,10vw,9rem)] text-[#F2EEE5]"
 		>
 
 			{/* Background typography */}
@@ -30,14 +30,14 @@ export default function FAQs() {
 			</div>
 
 			{/* Header */}
-			<div className="relative z-10 mb-24 flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+			<div className="relative z-10 mb-[clamp(2rem,5.5vw,5rem)] flex flex-col sm:flex-row sm:items-end justify-between gap-[clamp(1rem,2.5vw,2.5rem)]">
 				<div>
 					<motion.p
 						initial={{ opacity: 0, y: 20 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
 						transition={{ duration: 0.7 }}
-						className="mb-5 font-helveticaNeue text-sm uppercase tracking-[0.3em] text-[#D6B56D]"
+						className="mb-[clamp(0.4rem,1.2vw,1rem)] font-helveticaNeue text-[clamp(0.68rem,2vw,0.875rem)] uppercase tracking-[0.25em] text-[#D6B56D]"
 					>
 						Frequently Asked Questions
 					</motion.p>
@@ -45,7 +45,7 @@ export default function FAQs() {
 					<div className="overflow-hidden">
 						<AnimatedText
 							text="The Answers"
-							className="text-[clamp(5rem,14vw,14rem)] uppercase leading-[0.75] text-[#F2EEE5]"
+							className="text-[clamp(3.6rem,14vw,14rem)] uppercase leading-[0.78] text-[#F2EEE5]"
 						/>
 					</div>
 				</div>
@@ -55,7 +55,7 @@ export default function FAQs() {
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
 					transition={{ duration: 0.8, delay: 0.2 }}
-					className="max-w-sm font-helveticaNeue text-base uppercase leading-relaxed tracking-wide text-[#A6B6AD]"
+					className="max-w-sm font-helveticaNeue text-[clamp(0.8rem,2.2vw,1rem)] uppercase leading-relaxed tracking-wide text-[#A6B6AD]"
 				>
 					Everything you need to know about the
 					National Entrepreneurship Summit.
@@ -78,18 +78,18 @@ export default function FAQs() {
 								delay: index * 0.18,
 								ease: [0.22, 1, 0.36, 1],
 							}}
-							className="rounded-2xl bg-white/[0.03] px-5 sm:px-7"
+							className="rounded-2xl bg-white/[0.03] px-4 sm:px-[clamp(1rem,1.9vw,1.75rem)]"
 						>
 							<button
 								onClick={() =>
 									setActiveIndex(isOpen ? null : index)
 								}
-								className="group flex w-full items-center justify-between gap-6 py-8 text-left sm:py-10"
+								className="group flex w-full items-center justify-between gap-4 sm:gap-[clamp(0.75rem,1.7vw,1.5rem)] py-5 sm:py-[clamp(1.25rem,2.8vw,2.5rem)] text-left"
 								aria-expanded={isOpen}
 							>
-								<div className="flex items-start gap-5 sm:gap-10">
+								<div className="flex items-start gap-3 sm:gap-[clamp(1rem,2.8vw,2.5rem)]">
 									<span
-										className={`pt-2 font-helveticaNeue text-sm transition-colors duration-300 ${
+										className={`pt-1 sm:pt-[clamp(0.15rem,0.55vw,0.5rem)] font-helveticaNeue text-xs sm:text-[clamp(0.7rem,0.97vw,0.875rem)] transition-colors duration-300 ${
 											isOpen
 												? "text-[#D6B56D]"
 												: "text-[#A6B6AD]"
@@ -99,7 +99,7 @@ export default function FAQs() {
 									</span>
 
 									<h3
-										className={`max-w-4xl font-humaneMedium text-[clamp(2rem,5vw,5rem)] uppercase leading-[0.9] transition-colors duration-300 ${
+										className={`max-w-4xl font-humaneMedium text-[clamp(1.85rem,5vw,5rem)] uppercase leading-[0.9] transition-colors duration-300 ${
 											isOpen
 												? "text-[#F2EEE5]"
 												: "text-[#A6B6AD] group-hover:text-[#F2EEE5]"
@@ -115,7 +115,7 @@ export default function FAQs() {
 										color: isOpen ? "#D6B56D" : "#A6B6AD",
 									}}
 									transition={{ duration: 0.35 }}
-									className="shrink-0 font-helveticaNeue text-4xl font-light"
+									className="shrink-0 font-helveticaNeue text-2xl sm:text-[clamp(1.5rem,2.5vw,2.25rem)] font-light"
 								>
 									+
 								</motion.span>
@@ -136,12 +136,12 @@ export default function FAQs() {
 										}}
 										className="overflow-hidden"
 									>
-										<div className="flex pb-10 pl-10 sm:pl-20">
+										<div className="flex pb-5 pl-7 sm:pb-[clamp(1.25rem,2.8vw,2.5rem)] sm:pl-[clamp(2rem,5.5vw,5rem)]">
 											<motion.p
 												initial={{ y: 20 }}
 												animate={{ y: 0 }}
 												transition={{ duration: 0.4, delay: 0.1 }}
-												className="max-w-3xl font-helveticaNeue text-base leading-relaxed text-[#A6B6AD] sm:text-lg"
+												className="max-w-3xl font-helveticaNeue text-sm sm:text-[clamp(0.9rem,1.25vw,1.125rem)] leading-relaxed text-[#A6B6AD]"
 											>
 												{item.answer}
 											</motion.p>

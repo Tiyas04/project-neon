@@ -279,7 +279,7 @@ export default function PortalAnalytics() {
                         {v.rating ? v.rating.replace("-", " ") : "no data"}
                       </span>
                     </div>
-                    <p className="mt-2 font-humaneMedium text-5xl leading-none text-nes-ivory">
+                    <p className="mt-2 font-humaneMedium text-[clamp(2rem,3.3vw,3rem)] leading-none text-nes-ivory">
                       {formatVitalValue(v.name, v.p75)}
                     </p>
                     <p className="mt-1.5 text-[11px] text-nes-muted">
@@ -509,7 +509,7 @@ function KpiCard({
       <p className="text-[10px] font-medium uppercase tracking-widest text-nes-muted">
         {label}
       </p>
-      <p className={`mt-1 font-humaneMedium text-5xl leading-none ${accent}`}>
+      <p className={`mt-1 font-humaneMedium text-[clamp(2rem,3.3vw,3rem)] leading-none ${accent}`}>
         {value}
       </p>
     </div>

@@ -1,53 +1,26 @@
 "use client";
 
-import "swiper/css";
-import { Suspense } from "react";
 import Image from "next/image";
 import { teamItems } from "@/constants";
-import { Autoplay, FreeMode } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
 import { AnimatedText } from "@/components";
+
+const teamLoopItems = [...teamItems, ...teamItems];
 
 export default function TheTeam() {
 	return (
-		<section id="our-team" className="w-full bg-[#010101] py-24 text-white">
+		<section id="our-team" className="w-full bg-[#010101] py-24 text-white overflow-hidden">
 			<div className="px-6 sm:px-10">
 				<AnimatedText
 					text="Our Team"
 					className="text-[clamp(4rem,10vw,8rem)] leading-[0.82] text-white"
 				/>
 			</div>
-			<div className="mt-12 overflow-hidden">
-				<Suspense
-					fallback={
+			<div className="nes-marquee-wrap mt-12 overflow-hidden">
+				<div className="nes-marquee-track-slow">
+					{teamLoopItems.map((member, idx) => (
 						<div
-							aria-hidden="true"
-							className="h-[min(65vh,680px)] min-h-[400px] w-full bg-[#071A17]"
-						/>
-					}>
-				<Swiper
-					modules={[Autoplay, FreeMode]}
-					loop
-					grabCursor
-					speed={5000}
-					spaceBetween={16}
-					autoplay={{
-						delay: 0,
-						disableOnInteraction: false,
-						pauseOnMouseEnter: true,
-					}}
-					freeMode={{
-						enabled: true,
-						momentum: false,
-					}}
-					breakpoints={{
-						0: { slidesPerView: 1 },
-						640: { slidesPerView: 2 },
-						1024: { slidesPerView: 3 },
-						1490: { slidesPerView: 4 },
-					}}>
-					{teamItems.map((member) => (
-						<SwiperSlide key={member.id}>
+							key={`${member.id}-${idx}`}
+							className="w-[100vw] sm:w-[50vw] lg:w-[33.333vw] xl:w-[25vw] shrink-0 sm:pr-4">
 							<article className="relative h-[min(65vh,680px)] min-h-[400px] overflow-hidden">
 								<Image
 									src={member.img}
@@ -72,10 +45,9 @@ export default function TheTeam() {
 									</p>
 								</div>
 							</article>
-						</SwiperSlide>
+						</div>
 					))}
-				</Swiper>
-				</Suspense>
+				</div>
 			</div>
 		</section>
 	);

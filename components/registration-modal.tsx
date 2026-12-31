@@ -323,20 +323,20 @@ export default function RegistrationModal() {
               src="/linedraw.svg"
               alt=""
               aria-hidden="true"
-              className="absolute -top-24 -right-24 w-72 rotate-[110deg] opacity-25"
+              className="absolute -top-[clamp(2rem,6vw,6rem)] -right-[clamp(2rem,6vw,6rem)] w-[clamp(6rem,20vw,18rem)] rotate-[110deg] opacity-25"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/linedraw.svg"
               alt=""
               aria-hidden="true"
-              className="absolute -bottom-24 -left-24 w-72 opacity-20"
+              className="absolute -bottom-[clamp(2rem,6vw,6rem)] -left-[clamp(2rem,6vw,6rem)] w-[clamp(6rem,20vw,18rem)] opacity-20"
             />
           </div>
 
           {/* Top Bar */}
           <header className="relative z-20 shrink-0 border-b border-nes-border/70 bg-nes-dark/90 backdrop-blur-md">
-            <div className="flex items-center justify-between px-6 py-4 lg:px-12">
+            <div className="flex items-center justify-between px-[clamp(0.9rem,3.3vw,3rem)] py-[clamp(0.65rem,1.1vw,1rem)]">
               <div className="flex items-center gap-3 font-helveticaNeue">
                 <span className="h-2.5 w-2.5 rounded-full bg-nes-green" />
                 <span className="text-xs font-medium uppercase tracking-[0.25em] text-nes-gold">
@@ -370,17 +370,17 @@ export default function RegistrationModal() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto grid min-h-full w-full max-w-[1440px] grid-cols-1 items-start gap-8 px-6 py-6 lg:grid-cols-12 lg:px-12 lg:py-8"
+            className="mx-auto grid min-h-full w-full max-w-[1440px] grid-cols-1 lg:grid-cols-12 items-start gap-[clamp(1.25rem,2.2vw,2rem)] px-[clamp(1rem,3.3vw,3rem)] py-[clamp(1.25rem,2.2vw,2rem)]"
           >
             {/* Left Editorial / Step Navigation Column */}
-            <aside className="space-y-8 lg:sticky lg:top-28 lg:col-span-5">
-              <div className="space-y-4">
-                <p className="font-bodoniseventytwo text-2xl lowercase text-nes-gold sm:text-3xl">
+            <aside className="lg:sticky lg:top-28 lg:col-span-5 space-y-[clamp(1rem,2.2vw,2rem)]">
+              <div className="space-y-[clamp(0.5rem,1.1vw,1rem)]">
+                <p className="font-bodoniseventytwo text-[clamp(1.2rem,2.1vw,1.875rem)] lowercase text-nes-gold">
                   {showStatusView
                     ? "your official entry"
                     : "claim your seat"}
                 </p>
-                <h1 className="font-humaneMedium text-[clamp(4.2rem,10vw,8.5rem)] uppercase leading-[0.82] tracking-tight text-nes-ivory">
+                <h1 className="font-humaneMedium text-[clamp(3.8rem,9.4vw,8.5rem)] uppercase leading-[0.82] tracking-tight text-nes-ivory">
                   {showStatusView ? (
                     <>
                       Status:{" "}
@@ -403,7 +403,7 @@ export default function RegistrationModal() {
                     </>
                   )}
                 </h1>
-                <p className="max-w-md font-helveticaNeue text-sm uppercase leading-relaxed tracking-wide text-nes-muted">
+                <p className="max-w-md font-helveticaNeue text-[clamp(0.8rem,0.97vw,0.875rem)] uppercase leading-relaxed tracking-wide text-nes-muted">
                   {showStatusView
                     ? isFinalized
                       ? "This registration decision is finalized. Any status changes can only be made directly from the database."
@@ -424,7 +424,7 @@ export default function RegistrationModal() {
                         onClick={() => {
                           if (s.id < step) setStep(s.id as 1 | 2 | 3);
                         }}
-                        className={`flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition ${
+                        className={`flex w-full items-center gap-3 rounded-2xl border p-3.5 text-left transition ${
                           active
                             ? "border-nes-gold bg-nes-dark/90 text-nes-ivory shadow-lg"
                             : done
@@ -433,7 +433,7 @@ export default function RegistrationModal() {
                         }`}
                       >
                         <span
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                             active
                               ? "bg-nes-gold text-nes-dark"
                               : done
@@ -441,13 +441,13 @@ export default function RegistrationModal() {
                               : "border border-nes-border text-nes-muted"
                           }`}
                         >
-                          {done ? <FiCheck size={16} /> : s.id}
+                          {done ? <FiCheck size={15} /> : s.id}
                         </span>
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-widest">
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold uppercase tracking-widest leading-tight">
                             Step 0{s.id} • {s.label}
                           </p>
-                          <p className="mt-0.5 text-xs text-nes-muted">
+                          <p className="mt-0.5 text-[11px] sm:text-xs text-nes-muted leading-tight">
                             {s.desc}
                           </p>
                         </div>
@@ -457,7 +457,7 @@ export default function RegistrationModal() {
                 </div>
               )}
 
-              <div className="hidden items-center gap-4 pt-2 lg:flex">
+              <div className="hidden lg:flex items-center gap-4 pt-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/circlerotation.svg"
@@ -478,10 +478,10 @@ export default function RegistrationModal() {
 
             {/* Right Full Interactive Card */}
             <div className="lg:col-span-7">
-              <div className="rounded-[32px] border border-nes-border bg-nes-dark/95 p-6 font-helveticaNeue shadow-2xl sm:p-10">
+              <div className="rounded-[clamp(1.25rem,2.2vw,2rem)] border border-nes-border bg-nes-dark/95 p-[clamp(1.25rem,2.8vw,2.5rem)] font-helveticaNeue shadow-2xl">
                 {!user ? (
-                  <div className="space-y-6 py-12 text-center">
-                    <h2 className="font-humaneMedium text-6xl uppercase leading-none text-nes-ivory">
+                  <div className="space-y-6 py-[clamp(1.5rem,3.3vw,3rem)] text-center">
+                    <h2 className="font-humaneMedium text-[clamp(2rem,4.2vw,3.75rem)] uppercase leading-none text-nes-ivory">
                       Login <span className="text-nes-gold">Required</span>
                     </h2>
                     <p className="mx-auto max-w-md text-sm text-nes-muted">
@@ -654,7 +654,7 @@ export default function RegistrationModal() {
                         className="space-y-5"
                       >
                         <div className="border-b border-nes-border/60 pb-3">
-                          <h2 className="font-humaneMedium text-5xl uppercase leading-none text-nes-ivory">
+                          <h2 className="font-humaneMedium text-[clamp(1.8rem,3.3vw,3rem)] uppercase leading-none text-nes-ivory">
                             Step 01 —{" "}
                             <span className="text-nes-gold">User Details</span>
                           </h2>
@@ -750,17 +750,17 @@ export default function RegistrationModal() {
                         className="space-y-5"
                       >
                         <div className="border-b border-nes-border/60 pb-3">
-                          <h2 className="font-humaneMedium text-5xl uppercase leading-none text-nes-ivory">
+                          <h2 className="font-humaneMedium text-[clamp(1.8rem,3.3vw,3rem)] uppercase leading-none text-nes-ivory">
                             Step 02 —{" "}
                             <span className="text-nes-gold">Payment QR</span>
                           </h2>
                         </div>
 
-                        <div className="rounded-3xl border border-nes-gold/40 bg-gradient-to-br from-nes-emerald to-nes-dark p-7 text-center">
+                        <div className="rounded-3xl border border-nes-gold/40 bg-gradient-to-br from-nes-emerald to-nes-dark p-[clamp(1rem,1.9vw,1.75rem)] text-center">
                           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-nes-gold">
                             Registration Fee (Excluding Accommodation)
                           </p>
-                          <p className="mt-2 font-humaneMedium text-8xl leading-none text-nes-ivory">
+                          <p className="mt-2 font-humaneMedium text-[clamp(3.25rem,6.7vw,6rem)] leading-none text-nes-ivory">
                             ₹{config.fee}
                           </p>
                           <p className="mt-2 text-xs text-nes-muted">
@@ -834,7 +834,7 @@ export default function RegistrationModal() {
                         className="space-y-5"
                       >
                         <div className="border-b border-nes-border/60 pb-3">
-                          <h2 className="font-humaneMedium text-5xl uppercase leading-none text-nes-ivory">
+                          <h2 className="font-humaneMedium text-[clamp(1.8rem,3.3vw,3rem)] uppercase leading-none text-nes-ivory">
                             Step 03 —{" "}
                             <span className="text-nes-gold">Payment Proof</span>
                           </h2>

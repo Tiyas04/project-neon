@@ -25,6 +25,8 @@ export default function Sticky() {
 	}, [mouse.x, mouse.y]);
 
 	useEffect(() => {
+		if (!window.matchMedia("(pointer: fine)").matches) return;
+
 		const sliderContainers = document.querySelectorAll(".slider-container");
 
 		const handleMouseEnter = () => {
@@ -55,17 +57,17 @@ export default function Sticky() {
 
 	return (
 		<motion.div
-			className="fixed left-0 top-0 rounded-[50px] z-[100] bg-white p-4 pointer-events-none will-change-transform"
+			className="fixed left-0 top-0 rounded-[50px] z-[100] bg-white px-4 py-2.5 shadow-lg pointer-events-none will-change-transform hidden md:block"
 			style={{
 				x: smoothMouse.x,
 				y: smoothMouse.y,
 			}}>
-			<div className="flex items-center gap-2 justify-center">
-				<BsArrowLeft size={10} />
+			<div className="flex items-center gap-2 justify-center text-black">
+				<BsArrowLeft size={14} className="text-black" />
 				<h1 className="text-black text-center uppercase font-helveticaNeue font-medium text-sm">
 					Drag
 				</h1>
-				<BsArrowRight size={10} />
+				<BsArrowRight size={14} className="text-black" />
 			</div>
 		</motion.div>
 	);
