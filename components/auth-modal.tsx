@@ -132,20 +132,20 @@ export default function AuthModal() {
               src="/linedraw.svg"
               alt=""
               aria-hidden="true"
-              className="absolute -top-24 -right-24 w-72 rotate-[110deg] opacity-30"
+              className="absolute -top-[clamp(2rem,6vw,6rem)] -right-[clamp(2rem,6vw,6rem)] w-[clamp(6rem,20vw,18rem)] rotate-[110deg] opacity-30"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/linedraw.svg"
               alt=""
               aria-hidden="true"
-              className="absolute -bottom-24 -left-24 w-72 opacity-25"
+              className="absolute -bottom-[clamp(2rem,6vw,6rem)] -left-[clamp(2rem,6vw,6rem)] w-[clamp(6rem,20vw,18rem)] opacity-25"
             />
           </div>
 
           {/* Top Bar */}
           <header className="relative z-20 shrink-0 border-b border-nes-border/60 bg-nes-dark/90 backdrop-blur-md">
-            <div className="flex items-center justify-between px-6 py-4 lg:px-12">
+            <div className="flex items-center justify-between px-[clamp(0.9rem,3.3vw,3rem)] py-[clamp(0.65rem,1.1vw,1rem)]">
               <div className="flex items-center gap-3 font-helveticaNeue">
                 <span className="h-2.5 w-2.5 rounded-full bg-nes-gold" />
                 <span className="text-xs font-medium uppercase tracking-[0.25em] text-nes-gold">
@@ -178,14 +178,14 @@ export default function AuthModal() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto grid min-h-full w-full max-w-[1400px] grid-cols-1 items-center gap-8 px-6 py-6 lg:grid-cols-12 lg:px-12 lg:py-8"
+            className="mx-auto grid min-h-full w-full max-w-[1400px] grid-cols-1 lg:grid-cols-12 items-center gap-[clamp(1.25rem,2.2vw,2rem)] px-[clamp(1rem,3.3vw,3rem)] py-[clamp(1.25rem,2.2vw,2rem)]"
           >
             {/* Left Editorial Column */}
-            <div className="space-y-4 lg:col-span-6">
-              <p className="font-bodoniseventytwo text-2xl lowercase text-nes-gold sm:text-3xl">
+            <div className="lg:col-span-6 space-y-[clamp(0.65rem,1.1vw,1rem)]">
+              <p className="font-bodoniseventytwo text-[clamp(1.2rem,2.1vw,1.875rem)] lowercase text-nes-gold">
                 {user ? "welcome back to" : "step into the summit"}
               </p>
-              <h1 className="font-humaneMedium text-[clamp(3.8rem,8.5vw,8rem)] uppercase leading-[0.82] tracking-tight text-nes-ivory">
+              <h1 className="font-humaneMedium text-[clamp(3.6rem,8.5vw,8rem)] uppercase leading-[0.82] tracking-tight text-nes-ivory">
                 {user ? (
                   <>
                     Your <span className="text-nes-green">NES</span>
@@ -201,13 +201,13 @@ export default function AuthModal() {
                   </>
                 )}
               </h1>
-              <p className="max-w-lg font-helveticaNeue text-sm uppercase leading-relaxed tracking-wide text-nes-muted sm:text-base">
+              <p className="max-w-lg font-helveticaNeue text-[clamp(0.8rem,1.1vw,1rem)] uppercase leading-relaxed tracking-wide text-nes-muted">
                 {user
                   ? "Manage your NES 2027 account details, contact number, and registration status in one place."
                   : "Sign in with Google to unlock event registration. We securely fetch your name, email, and profile picture — and keep your session strictly inside HTTP-only JWT cookies."}
               </p>
 
-              <div className="hidden items-center gap-4 pt-4 lg:flex">
+              <div className="hidden lg:flex items-center gap-4 pt-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/circlerotation.svg"
@@ -228,7 +228,7 @@ export default function AuthModal() {
 
             {/* Right Interactive Card */}
             <div className="lg:col-span-6">
-              <div className="rounded-[32px] border border-nes-border bg-nes-emerald/65 p-6 font-helveticaNeue shadow-2xl backdrop-blur-sm sm:p-10">
+              <div className="rounded-[clamp(1.25rem,2.2vw,2rem)] border border-nes-border bg-nes-emerald/65 p-[clamp(1.25rem,2.8vw,2.5rem)] font-helveticaNeue shadow-2xl backdrop-blur-sm">
                 {authBanner && (
                   <div
                     className={`mb-6 rounded-2xl border px-4 py-3 text-sm ${
@@ -246,7 +246,7 @@ export default function AuthModal() {
                 {!user ? (
                   <div className="space-y-8 py-4 text-center">
                     <div className="space-y-2">
-                      <h2 className="font-humaneMedium text-6xl uppercase leading-none text-nes-ivory">
+                      <h2 className="font-humaneMedium text-[clamp(2rem,4.2vw,3.75rem)] uppercase leading-none text-nes-ivory">
                         Continue with{" "}
                         <span className="text-nes-gold">Google</span>
                       </h2>
@@ -296,7 +296,7 @@ export default function AuthModal() {
                       )}
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h2 className="truncate text-2xl font-semibold text-nes-ivory">
+                          <h2 className="truncate text-[clamp(0.95rem,1.67vw,1.5rem)] font-semibold text-nes-ivory">
                             {user.name}
                           </h2>
                           <span className="rounded-full border border-nes-gold/50 bg-nes-gold/15 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-nes-gold">

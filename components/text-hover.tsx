@@ -9,12 +9,12 @@ export default function TextHover({ titile1, titile2, href = "/", onNavigate }: 
 			className="block w-full group overflow-hidden cursor-pointer transition-all ease-in-out duration-200">
 			<div className="relative transition-all  ease-in-out duration-500">
 				<div>
-					<h1 className="translate-y-[0%] group-hover:translate-y-[-100%] absolute  left-0 transition-all ease-in-out duration-500 font-helveticaNeue text-[#1c1c1c] text-[17px] uppercase hover:font-bodoniseventytwo">
+					<h1 className="translate-y-[0%] group-hover:translate-y-[-100%] absolute  left-0 transition-all ease-in-out duration-500 font-helveticaNeue text-[#1c1c1c] text-[clamp(0.7rem,1.2vw,1.0625rem)] uppercase hover:font-bodoniseventytwo">
 						<div className="translate-y-[0%] group-hover:translate-y-[-100%] transition-all ease-in-out duration-500">
 							{titile1}
 						</div>
 					</h1>
-					<h1 className="relative transition-all ease-in-out duration-500 uppercase hover:font-bodoniseventytwo font-helveticaNeue text-[#1c1c1c] text-[17px]">
+					<h1 className="relative transition-all ease-in-out duration-500 uppercase hover:font-bodoniseventytwo font-helveticaNeue text-[#1c1c1c] text-[clamp(0.7rem,1.2vw,1.0625rem)]">
 						<div className="translate-y-[100%] group-hover:translate-y-[0%] transition-all ease-in-out duration-500">
 							{titile2}
 						</div>

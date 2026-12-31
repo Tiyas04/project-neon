@@ -269,7 +269,7 @@ export default function PortalPage() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-nes-gold/50 bg-nes-gold/10 text-nes-gold">
             <FiLock size={24} />
           </div>
-          <h1 className="font-humaneMedium text-6xl uppercase leading-none text-nes-ivory">
+          <h1 className="font-humaneMedium text-[clamp(2.5rem,4.2vw,3.75rem)] uppercase leading-none text-nes-ivory">
             Restricted <span className="text-nes-gold">Portal</span>
           </h1>
           <p className="text-sm text-nes-muted">
@@ -300,7 +300,7 @@ export default function PortalPage() {
   }
 
   return (
-    <main className="min-h-screen bg-nes-dark px-4 pb-20 pt-32 font-helveticaNeue text-nes-ivory sm:px-8 lg:px-12">
+    <main className="min-h-screen bg-nes-dark px-[clamp(0.9rem,3.3vw,3rem)] pb-[clamp(2.5rem,5.5vw,5rem)] pt-[clamp(5.5rem,8.9vw,8rem)] font-helveticaNeue text-nes-ivory">
       {/* Top Scroll Progress Bar */}
       <motion.div
         style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
@@ -322,7 +322,7 @@ export default function PortalPage() {
             >
               <FiArrowLeft size={14} /> Back to NES 2027
             </Link>
-            <h1 className="font-humaneMedium text-6xl uppercase leading-none tracking-wide text-nes-ivory sm:text-7xl">
+            <h1 className="font-humaneMedium text-[clamp(2.5rem,5vw,4.5rem)] uppercase leading-none tracking-wide text-nes-ivory">
               {isAdmin ? "Admin &" : "Registration"}{" "}
               <span className="text-nes-gold">Portal</span>
             </h1>
@@ -1073,7 +1073,7 @@ function StatCard({
       <p className="text-[11px] font-medium uppercase tracking-widest text-nes-muted">
         {label}
       </p>
-      <p className={`mt-1 font-humaneMedium text-5xl leading-none ${accent}`}>
+      <p className={`mt-1 font-humaneMedium text-[clamp(2rem,3.3vw,3rem)] leading-none ${accent}`}>
         {value}
       </p>
     </div>

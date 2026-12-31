@@ -58,7 +58,7 @@ export const eventItems = [
     title2: "sessions",
     heading1: "ideas that",
     heading2: "inspire",
-    color: "#000000",
+    color: "#ffffff",
     btn: "guest sessions",
 
   },

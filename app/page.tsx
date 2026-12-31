@@ -21,6 +21,11 @@ export default function App() {
   const container1 = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+      // Use native scrolling on touch/mobile devices to avoid scroll lag
+      if (!window.matchMedia("(pointer: fine)").matches) {
+        return;
+      }
+
       const lenis = new Lenis({
         lerp: 0.08,
         smoothWheel: true,
@@ -67,7 +72,7 @@ export default function App() {
     return(
       <>
       <div
-      className = "relative"
+      className = "relative overflow-x-clip"
       ref={container}>
         <Hero scrollYProgress={scrollYProgress}/>
         <Event scrollYProgress={scrollYProgress}/>
@@ -75,7 +80,7 @@ export default function App() {
       <WhoWeAre/>
       <div
 				ref={container1}
-				className="relative">
+				className="relative overflow-x-clip">
 				<OnDemand scrollYProgress={scrollYProgress1} />
 				<TheTutors scrollYProgress={scrollYProgress1} />
 			</div>
